@@ -36,6 +36,17 @@
   @media(max-width:700px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.card{min-height:172px;padding:8px}.cmeta{font-size:9px}.ccombo{font-size:9px}}
   @media(max-width:420px){.cards{grid-template-columns:1fr}.card{min-height:0}}
 </style>
+<style>
+#tpanel{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;align-items:flex-end;justify-content:space-between;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:#0a0c13f5;border-top:1px solid #ffffff26;box-shadow:0 -10px 28px #000000aa;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#e8ecf5;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+@media (pointer:coarse),(max-width:900px){#tpanel{display:flex}}
+#tpanel .tp-stick{position:relative;flex:0 0 auto;width:clamp(96px,25vw,132px);height:clamp(96px,25vw,132px);border-radius:50%;border:2px solid #ffffff30;background:radial-gradient(circle at 50% 40%,#1d2333,#0b0e17 74%);box-shadow:inset 0 0 20px #000000a0,0 0 0 4px #ffffff0d;touch-action:none}
+#tpanel .tp-stick::after{content:"";position:absolute;inset:15%;border-radius:50%;border:1px dashed #ffffff22;pointer-events:none}
+#tpanel .tp-knob{position:absolute;left:50%;top:50%;width:46%;height:46%;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 38% 30%,#66739a,#222940 72%);border:1px solid #96a7cc66;box-shadow:0 4px 12px #000000c0;pointer-events:none}
+#tpanel .tp-stick.tp-on .tp-knob{background:radial-gradient(circle at 38% 30%,#8be9ff,#1c6d8c 72%);border-color:#8be9ff99}
+ #tpanel .tp-btns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;justify-items:end;gap:6px;flex:1;max-width:min(68vw,520px);min-width:0}
+ #tpanel .tp-btn{appearance:none;-webkit-appearance:none;width:100%;max-width:96px;min-width:0;height:44px;padding:0 3px;border-radius:12px;border:1px solid #ffffff33;background:linear-gradient(#242b40,#131828);color:#dfe6f5;font:700 9px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.2px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;box-shadow:0 3px 0 #00000080}
+#tpanel .tp-btn.tp-down{transform:translateY(2px);box-shadow:0 1px 0 #00000080;background:linear-gradient(#33415f,#1a2338);border-color:#8be9ff77;color:#b3f2ff}
+</style>
 </head>
 <body>
 <div id="wrap">
@@ -48,7 +59,7 @@
     <div id="ovHint"></div>
   </div>
 </div>
-<div id="hint">NEON RIVALS · ORIGINAL ARCADE FIGHTER · KEYBOARD REQUIRED</div>
+<div id="hint">NEON RIVALS · ORIGINAL ARCADE FIGHTER · KEYBOARD / TOUCH CONTROLS</div>
 <script>
 "use strict";
 const W=960,H=540,GY=468,WALL=56,GRAV=1650,ROUND_TIME=60,HUD_BAR_W=380;
@@ -57,7 +68,7 @@ const COMBO_LABEL={light:"J",heavy:"K",nearKick:"U",farKick:"I",jump:"↑"};
 const cv=document.getElementById("game"),ctx=cv.getContext("2d");
 const overlay=document.getElementById("overlay"),ovTitle=document.getElementById("ovTitle"),ovBody=document.getElementById("ovBody"),ovBtn=document.getElementById("ovBtn"),ovHint=document.getElementById("ovHint");
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,rand=(a,b)=>a+Math.random()*(b-a);
-function fit(){const s=Math.min((innerWidth-24)/W,(innerHeight-40)/H);cv.style.width=Math.floor(W*s)+"px";cv.style.height=Math.floor(H*s)+"px";}
+function fit(){const viewH=innerHeight-(matchMedia("(pointer: coarse), (max-width: 900px)").matches?160:0);const s=Math.min((innerWidth-24)/W,(viewH-40)/H);cv.style.width=Math.floor(W*s)+"px";cv.style.height=Math.floor(H*s)+"px";}
 addEventListener("resize",fit);fit();
 
 /* ---------- input ---------- */
@@ -672,6 +683,99 @@ function draw(){
 function frame(now){requestAnimationFrame(frame);const dt=clamp((now-(frame.last||now))/1000,0,.033);frame.last=now;update(dt);draw();pressed.clear();}
 showTitle();
 requestAnimationFrame(frame);
+</script>
+<div id="tpanel" aria-label="Touch controls">
+  <div class="tp-stick" aria-label="Virtual joystick — drag to steer">
+    <div class="tp-knob"></div>
+  </div>
+  <div class="tp-btns" role="group" aria-label="Action buttons">
+    <button class="tp-btn" type="button" data-code="KeyJ" title="Light punch — J key">LIGHT</button>
+    <button class="tp-btn" type="button" data-code="KeyK" title="Heavy punch — K key">HEAVY</button>
+    <button class="tp-btn" type="button" data-code="KeyU" title="Near kick — U key">NEAR</button>
+    <button class="tp-btn" type="button" data-code="KeyI" title="Far kick — I key">FAR</button>
+    <button class="tp-btn" type="button" data-code="KeyL" title="Special move — L key">SPECIAL</button>
+    <button class="tp-btn" type="button" data-code="Enter" title="Start or resume — Enter key">START</button>
+    <button class="tp-btn" type="button" data-code="KeyP" title="Pause — P key">PAUSE</button>
+  </div>
+</div>
+<script>
+(function(){
+"use strict";
+var panel=document.getElementById("tpanel");
+if(!panel)return;
+var held=new Set();
+function fire(code,type){
+  if(type==="keydown"){if(held.has(code))return;held.add(code);}
+  else{if(!held.has(code))return;held.delete(code);}
+  try{window.dispatchEvent(new KeyboardEvent(type,{code:code,bubbles:true,cancelable:true}));}catch(_){}
+}
+function releaseAll(){
+  held.forEach(function(code){try{window.dispatchEvent(new KeyboardEvent("keyup",{code:code,bubbles:true,cancelable:true}));}catch(_){}});
+  held.clear();
+  oct=-1;stickId=null;knob.style.transform="translate(-50%,-50%)";stick.classList.remove("tp-on");
+  panel.querySelectorAll(".tp-down").forEach(function(button){button.classList.remove("tp-down");});
+}
+var stick=panel.querySelector(".tp-stick"),knob=panel.querySelector(".tp-knob");
+var OCT=[["ArrowRight"],["ArrowRight","ArrowDown"],["ArrowDown"],["ArrowLeft","ArrowDown"],["ArrowLeft"],["ArrowLeft","ArrowUp"],["ArrowUp"],["ArrowRight","ArrowUp"]];
+var stickId=null,oct=-1;
+function setOct(next){
+  if(next===oct)return;
+  var prev=oct>=0?OCT[oct]:[],nxt=next>=0?OCT[next]:[];
+  for(var i=0;i<prev.length;i++)if(nxt.indexOf(prev[i])<0)fire(prev[i],"keyup");
+  for(var j=0;j<nxt.length;j++)fire(nxt[j],"keydown");
+  oct=next;
+}
+function stickTrack(e){
+  var r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  var dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx,dy),max=r.width/2;
+  if(d<max*0.16){setOct(-1);knob.style.transform="translate(-50%,-50%)";return;}
+  var k=Math.min(d,max*0.6);
+  knob.style.transform="translate(calc(-50% + "+(dx/d*k).toFixed(1)+"px),calc(-50% + "+(dy/d*k).toFixed(1)+"px))";
+  setOct(Math.floor((((Math.atan2(dy,dx)*180/Math.PI)+360)%360+22.5)/45)%8);
+}
+function stickEnd(e){
+  if(e.pointerId!==stickId)return;
+  stickId=null;setOct(-1);
+  knob.style.transform="translate(-50%,-50%)";
+  stick.classList.remove("tp-on");
+}
+stick.addEventListener("pointerdown",function(e){
+  e.preventDefault();e.stopPropagation();
+  if(stickId!==null)return;
+  stickId=e.pointerId;
+  try{stick.setPointerCapture(e.pointerId);}catch(_){}
+  stick.classList.add("tp-on");
+  stickTrack(e);
+});
+stick.addEventListener("pointermove",function(e){
+  if(e.pointerId!==stickId)return;
+  e.preventDefault();e.stopPropagation();
+  stickTrack(e);
+});
+stick.addEventListener("pointerup",stickEnd);
+stick.addEventListener("pointercancel",stickEnd);
+var btns=panel.querySelectorAll(".tp-btn");
+for(var i=0;i<btns.length;i++){(function(b){
+  var code=b.getAttribute("data-code"),bid=null;
+  function btnEnd(e){
+    if(e.pointerId!==bid)return;
+    bid=null;b.classList.remove("tp-down");fire(code,"keyup");
+  }
+  b.addEventListener("pointerdown",function(e){
+    e.preventDefault();e.stopPropagation();
+    if(bid!==null)return;
+    bid=e.pointerId;
+    try{b.setPointerCapture(e.pointerId);}catch(_){}
+    b.classList.add("tp-down");fire(code,"keydown");
+  });
+  b.addEventListener("pointerup",btnEnd);
+  b.addEventListener("pointercancel",btnEnd);
+})(btns[i]);}
+panel.addEventListener("contextmenu",function(e){e.preventDefault();});
+window.addEventListener("blur",releaseAll);
+window.addEventListener("pagehide",releaseAll);
+document.addEventListener("visibilitychange",function(){if(document.hidden)releaseAll();});
+})();
 </script>
 </body>
 </html>

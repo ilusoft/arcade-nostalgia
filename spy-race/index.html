@@ -9,6 +9,17 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;background:#050b11;color:#e8f4f4;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow:hidden}body{display:flex;align-items:center;justify-content:center;padding:12px}#wrap{position:relative;line-height:0;max-width:100%;max-height:100%;border:1px solid #3a6f73;box-shadow:0 0 30px #11d9cb24,0 0 90px #0a2135}canvas{display:block;background:#081620;image-rendering:pixelated;image-rendering:crisp-edges;max-width:100%;max-height:100%}#hud{position:absolute;inset:0 0 auto;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:11px 15px;background:linear-gradient(#061017dd,transparent);pointer-events:none;font-size:12px;letter-spacing:1px;text-shadow:0 2px 3px #000}#hud .group{display:flex;gap:15px;flex-wrap:wrap}#hud b{color:#f2c96b}#hud .danger{color:#ff6675}#mute{position:absolute;z-index:5;right:10px;top:48px;width:36px;height:34px;border:1px solid #497f80;border-radius:5px;background:#0b2027dd;color:#d5ffed;cursor:pointer}#overlay{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;line-height:1.45;background:radial-gradient(ellipse at center,#102a33ed,#050b11f5 78%)}#overlay.hidden{display:none}#ovTitle{font-size:clamp(30px,6vw,64px);font-weight:900;letter-spacing:7px;color:#f3ce78;text-shadow:3px 4px #713c20,0 0 26px #22e4ce66}#ovSub{font-size:clamp(13px,2vw,19px);letter-spacing:2px;color:#69e6d6}#ovText{max-width:720px;color:#d2e1df;font-size:clamp(12px,1.6vw,15px);white-space:pre-line}#ovBtn{border:1px solid #ffe9a0;border-radius:4px;padding:12px 35px;background:linear-gradient(#ffe49a,#d79b45);color:#1c201c;font:900 16px ui-monospace,monospace;letter-spacing:3px;cursor:pointer;box-shadow:0 4px #714a26}#ovBtn:active{transform:translateY(3px);box-shadow:0 1px #714a26}#controls{max-width:760px;color:#8ba5a5;font-size:11px;line-height:1.9}kbd{display:inline-block;padding:0 5px;border:1px solid #537777;border-bottom-width:3px;border-radius:3px;color:#efffff;background:#10242a;font:inherit}.scan{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,#000 4px)}#hint{position:fixed;bottom:5px;color:#547171;font-size:10px;letter-spacing:2px}@media(max-width:560px){#hud{font-size:9px;padding:8px}#hud .group{gap:7px}}
 </style>
+<style>
+#tpanel{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;align-items:flex-end;justify-content:space-between;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:#0a0c13f5;border-top:1px solid #ffffff26;box-shadow:0 -10px 28px #000000aa;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#e8ecf5;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+@media (pointer:coarse),(max-width:900px){#tpanel{display:flex}}
+#tpanel .tp-stick{position:relative;flex:0 0 auto;width:clamp(96px,25vw,132px);height:clamp(96px,25vw,132px);border-radius:50%;border:2px solid #ffffff30;background:radial-gradient(circle at 50% 40%,#1d2333,#0b0e17 74%);box-shadow:inset 0 0 20px #000000a0,0 0 0 4px #ffffff0d;touch-action:none}
+#tpanel .tp-stick::after{content:"";position:absolute;inset:15%;border-radius:50%;border:1px dashed #ffffff22;pointer-events:none}
+#tpanel .tp-knob{position:absolute;left:50%;top:50%;width:46%;height:46%;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 38% 30%,#66739a,#222940 72%);border:1px solid #96a7cc66;box-shadow:0 4px 12px #000000c0;pointer-events:none}
+#tpanel .tp-stick.tp-on .tp-knob{background:radial-gradient(circle at 38% 30%,#8be9ff,#1c6d8c 72%);border-color:#8be9ff99}
+ #tpanel .tp-btns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;justify-items:end;gap:6px;flex:1;max-width:min(68vw,520px);min-width:0}
+ #tpanel .tp-btn{appearance:none;-webkit-appearance:none;width:100%;max-width:96px;min-width:0;height:44px;padding:0 3px;border-radius:12px;border:1px solid #ffffff33;background:linear-gradient(#242b40,#131828);color:#dfe6f5;font:700 9px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.2px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;box-shadow:0 3px 0 #00000080}
+#tpanel .tp-btn.tp-down{transform:translateY(2px);box-shadow:0 1px 0 #00000080;background:linear-gradient(#33415f,#1a2338);border-color:#8be9ff77;color:#b3f2ff}
+</style>
 </head>
 <body>
 <div id="wrap">
@@ -26,7 +37,7 @@ Intercept the convoy, cross the canals and mountains, infiltrate the keep, then 
 const W=960,H=540,ROAD_PLAYER_Y=450,AIR_PLAYER_Y=360,cv=document.getElementById("game"),ctx=cv.getContext("2d");
 const $=id=>document.getElementById(id),overlay=$("overlay"),ovTitle=$("ovTitle"),ovSub=$("ovSub"),ovText=$("ovText"),ovBtn=$("ovBtn");
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,rand=(a,b)=>a+Math.random()*(b-a),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-function fit(){const s=Math.min((innerWidth-24)/W,(innerHeight-48)/H);cv.style.width=Math.floor(W*s)+"px";cv.style.height=Math.floor(H*s)+"px";}addEventListener("resize",fit);fit();
+function fit(){const viewH=innerHeight-(matchMedia("(pointer: coarse), (max-width: 900px)").matches?160:0);const s=Math.min((innerWidth-24)/W,(viewH-48)/H);cv.style.width=Math.floor(W*s)+"px";cv.style.height=Math.floor(H*s)+"px";}addEventListener("resize",fit);fit();
 
 /* ---------- input ---------- */
 const keys=new Set(),pressed=new Set();
@@ -278,6 +289,99 @@ let last=0,acc=0;function loop(ts){if(!last)last=ts;let elapsed=Math.min(.05,(ts
 addEventListener("keydown",e=>{if(KEYMAP[e.code]==="start"){if(state==="title"){$("ovBtn").click();}else if(state==="briefing"){$("ovBtn").click();}else if(state==="stageClear"||state==="missionMiss"||state==="crashed"){$("ovBtn").click();}else if(state==="paused"){$("ovBtn").click();}else if(state==="gameOver"||state==="victory"){$("ovBtn").click();}else if(state==="bossInterlude"){$("ovBtn").click();state="playing";hideMenu();}}if(KEYMAP[e.code]==="pause"){if(state==="playing")pauseGame();else if(state==="paused"){$("ovBtn").click();}}});
 const requestedTestLevel=readTestLevel(typeof location!=="undefined"?location.search:"");if(requestedTestLevel!==null){score=0;lives=3;checkpoint=requestedTestLevel+1;startStage(requestedTestLevel);menu("TEST LEVEL "+String(requestedTestLevel+1).padStart(2,"0"),LEVELS[requestedTestLevel].name,briefingText(requestedTestLevel),"DEPLOY");state="briefing";}
 function loadLevel(n){startStage(n);}
+</script>
+<div id="tpanel" aria-label="Touch controls">
+  <div class="tp-stick" aria-label="Virtual joystick — drag to steer">
+    <div class="tp-knob"></div>
+  </div>
+  <div class="tp-btns" role="group" aria-label="Action buttons">
+    <button class="tp-btn" type="button" data-code="Space" title="Fire — Space key">FIRE</button>
+    <button class="tp-btn" type="button" data-code="KeyX" title="Gadget / sword — X key">GADGET</button>
+    <button class="tp-btn" type="button" data-code="KeyE" title="Interact / collect — E key">USE</button>
+    <button class="tp-btn" type="button" data-code="ShiftLeft" title="Sprint / boost — Left Shift">SPRINT</button>
+    <button class="tp-btn" type="button" data-code="KeyQ" title="Cycle boss weapon — Q key">CYCLE</button>
+    <button class="tp-btn" type="button" data-code="Enter" title="Start or continue — Enter key">START</button>
+    <button class="tp-btn" type="button" data-code="KeyP" title="Pause — P key">PAUSE</button>
+  </div>
+</div>
+<script>
+(function(){
+"use strict";
+var panel=document.getElementById("tpanel");
+if(!panel)return;
+var held=new Set();
+function fire(code,type){
+  if(type==="keydown"){if(held.has(code))return;held.add(code);}
+  else{if(!held.has(code))return;held.delete(code);}
+  try{window.dispatchEvent(new KeyboardEvent(type,{code:code,bubbles:true,cancelable:true}));}catch(_){}
+}
+function releaseAll(){
+  held.forEach(function(code){try{window.dispatchEvent(new KeyboardEvent("keyup",{code:code,bubbles:true,cancelable:true}));}catch(_){}});
+  held.clear();
+  oct=-1;stickId=null;knob.style.transform="translate(-50%,-50%)";stick.classList.remove("tp-on");
+  panel.querySelectorAll(".tp-down").forEach(function(button){button.classList.remove("tp-down");});
+}
+var stick=panel.querySelector(".tp-stick"),knob=panel.querySelector(".tp-knob");
+var OCT=[["ArrowRight"],["ArrowRight","ArrowDown"],["ArrowDown"],["ArrowLeft","ArrowDown"],["ArrowLeft"],["ArrowLeft","ArrowUp"],["ArrowUp"],["ArrowRight","ArrowUp"]];
+var stickId=null,oct=-1;
+function setOct(next){
+  if(next===oct)return;
+  var prev=oct>=0?OCT[oct]:[],nxt=next>=0?OCT[next]:[];
+  for(var i=0;i<prev.length;i++)if(nxt.indexOf(prev[i])<0)fire(prev[i],"keyup");
+  for(var j=0;j<nxt.length;j++)fire(nxt[j],"keydown");
+  oct=next;
+}
+function stickTrack(e){
+  var r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  var dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx,dy),max=r.width/2;
+  if(d<max*0.16){setOct(-1);knob.style.transform="translate(-50%,-50%)";return;}
+  var k=Math.min(d,max*0.6);
+  knob.style.transform="translate(calc(-50% + "+(dx/d*k).toFixed(1)+"px),calc(-50% + "+(dy/d*k).toFixed(1)+"px))";
+  setOct(Math.floor((((Math.atan2(dy,dx)*180/Math.PI)+360)%360+22.5)/45)%8);
+}
+function stickEnd(e){
+  if(e.pointerId!==stickId)return;
+  stickId=null;setOct(-1);
+  knob.style.transform="translate(-50%,-50%)";
+  stick.classList.remove("tp-on");
+}
+stick.addEventListener("pointerdown",function(e){
+  e.preventDefault();e.stopPropagation();
+  if(stickId!==null)return;
+  stickId=e.pointerId;
+  try{stick.setPointerCapture(e.pointerId);}catch(_){}
+  stick.classList.add("tp-on");
+  stickTrack(e);
+});
+stick.addEventListener("pointermove",function(e){
+  if(e.pointerId!==stickId)return;
+  e.preventDefault();e.stopPropagation();
+  stickTrack(e);
+});
+stick.addEventListener("pointerup",stickEnd);
+stick.addEventListener("pointercancel",stickEnd);
+var btns=panel.querySelectorAll(".tp-btn");
+for(var i=0;i<btns.length;i++){(function(b){
+  var code=b.getAttribute("data-code"),bid=null;
+  function btnEnd(e){
+    if(e.pointerId!==bid)return;
+    bid=null;b.classList.remove("tp-down");fire(code,"keyup");
+  }
+  b.addEventListener("pointerdown",function(e){
+    e.preventDefault();e.stopPropagation();
+    if(bid!==null)return;
+    bid=e.pointerId;
+    try{b.setPointerCapture(e.pointerId);}catch(_){}
+    b.classList.add("tp-down");fire(code,"keydown");
+  });
+  b.addEventListener("pointerup",btnEnd);
+  b.addEventListener("pointercancel",btnEnd);
+})(btns[i]);}
+panel.addEventListener("contextmenu",function(e){e.preventDefault();});
+window.addEventListener("blur",releaseAll);
+window.addEventListener("pagehide",releaseAll);
+document.addEventListener("visibilitychange",function(){if(document.hidden)releaseAll();});
+})();
 </script>
 </body>
 </html>
