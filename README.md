@@ -53,14 +53,13 @@ npm run preview
 
 Open the URL printed by Vite Preview (usually <http://localhost:4173/>). The preview server is useful for checking the exact static files that will be published.
 
-## Publish on the web
+## Live site and GitHub Pages deployment
 
-The app is prepared for static hosting, including GitHub Pages. Once a GitHub repository and Pages publishing workflow are configured:
+Arcade Nostalgia is hosted at **<https://ilusoft.github.io/arcade-nostalgia/>**.
 
-1. Build the site with `npm run build`.
-2. Publish the contents of `dist/` as the Pages artifact/site directory.
+The GitHub Actions workflow at `.github/workflows/static.yml` builds and deploys the site to GitHub Pages. It runs automatically when changes are pushed to `main`, and can also be started manually from the repository's **Actions** tab using **Deploy static content to Pages → Run workflow**. The workflow checks out the repository, sets up Node.js 20, runs `npm install` and `npm run build`, then publishes the generated `dist/` directory.
 
-The Vite base path is relative (`./`), so the menu's assets and game links work both at a domain root and beneath a GitHub Pages project path. Each game is available at its folder URL relative to the site root (for example, `beat-the-kong/`) and is included in the output as `dist/beat-the-kong/index.html`. Repository creation and Pages workflow configuration are intentionally not part of this project setup yet.
+To publish a change, push or merge it to `main`; to redeploy manually, run the workflow from the Actions tab. The Vite base path is relative (`./`), so the menu assets and game links work beneath the GitHub Pages project URL. Each game is available at its folder URL relative to the site root (for example, `beat-the-kong/`) and is included in the build as `dist/beat-the-kong/index.html`.
 
 ## Project layout
 
