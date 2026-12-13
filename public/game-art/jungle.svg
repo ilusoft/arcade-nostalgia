@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs><linearGradient id="sky" y2="1"><stop stop-color="#082222"/><stop offset=".66" stop-color="#174336"/><stop offset="1" stop-color="#090f17"/></linearGradient><radialGradient id="sun"><stop stop-color="#ffc858" stop-opacity=".38"/><stop offset="1" stop-color="#a9f280" stop-opacity="0"/></radialGradient></defs>
+  <path fill="url(#sky)" d="M0 0h640v360H0z"/><ellipse cx="330" cy="148" rx="247" ry="181" fill="url(#sun)"/>
+  <path d="M0 211 66 133l52 55 80-99 95 119 72-77 94 92 71-105 110 109v133H0z" fill="#12332e"/><path d="m0 248 80-74 72 58 102-97 93 106 68-57 94 76 72-92 59 55v137H0z" fill="#0c211f"/>
+  <g fill="#31734b" stroke="#76a95a" stroke-opacity=".45"><path d="M38 274q-45-89 12-152 8 84 31 107 33-66 77-77-43 59-52 122h22v86H31v-86z"/><path d="M485 263q-3-91 71-129-16 75-9 98 30-67 86-83-51 56-69 114h25v97h-96v-97z"/></g>
+  <g stroke="#82bd62" stroke-width="5" fill="none" opacity=".65"><path d="M53 0q65 76 20 153m525-153q-69 55-59 145M149 0q50 47 27 93"/></g>
+  <path d="M0 307h640" stroke="#d6c060" stroke-opacity=".3"/><path d="M0 318q150-28 300 0t340-1v43H0z" fill="#101918"/>
+  <g transform="translate(270 224)" stroke="#101820" stroke-width="4"><circle cx="30" cy="15" r="11" fill="#d7a66b"/><path d="M20 28h25l10 56H12z" fill="#91ad4c"/><path d="m17 39-20 31 8 5 24-21m20-15 22 29-8 8-26-23" fill="#425e39"/><path d="m20 83-6 37m25-37 13 36" stroke-width="9"/><path d="M51 36 86 28l4 7-34 13z" fill="#aa6940"/><path d="m84 24 21 1-18 14z" fill="#d7a66b"/></g>
+  <g fill="#f5d05e" stroke="#241d17" stroke-width="3"><path d="M173 267h52v13h-52z"/><path d="M185 255h28v12h-28z"/></g>
+  <g fill="#a7e879"><circle cx="108" cy="285" r="3"/><circle cx="504" cy="298" r="3"/><circle cx="533" cy="239" r="2"/><circle cx="130" cy="213" r="2"/></g>
+  <rect x="16" y="16" width="160" height="29" rx="4" fill="#06100dcc" stroke="#86ca68" stroke-opacity=".45"/><text x="29" y="35" fill="#c9e78b" font-size="12" font-family="monospace" letter-spacing="2">JUNGLE SECTOR 01</text>
+</svg>

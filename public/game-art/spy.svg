@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs><linearGradient id="night" y2="1"><stop stop-color="#122536"/><stop offset=".6" stop-color="#101923"/><stop offset="1" stop-color="#080b11"/></linearGradient><linearGradient id="road" y2="1"><stop stop-color="#283440"/><stop offset="1" stop-color="#111820"/></linearGradient><radialGradient id="moon"><stop stop-color="#f3d98c" stop-opacity=".3"/><stop offset="1" stop-color="#f3d98c" stop-opacity="0"/></radialGradient></defs>
+  <path fill="url(#night)" d="M0 0h640v360H0z"/><circle cx="486" cy="82" r="130" fill="url(#moon)"/><circle cx="486" cy="82" r="31" fill="#f2d99b" opacity=".75"/>
+  <path d="M0 194 80 147l67 34 103-75 82 78 92-81 94 86 50-45 72 28v117H0z" fill="#14252a"/><path d="M0 223h640v137H0z" fill="#151f25"/>
+  <path d="M212 360 281 211h79l74 149z" fill="url(#road)"/><path d="m315 360 15-118h7l15 118z" fill="#d1b975" opacity=".75"/><path d="m321 286 4-21h8l5 21zM311 344l5-32h19l5 32z" fill="#dcc780" opacity=".64"/>
+  <path d="M47 236h148v9H47zm390-6h157v9H437z" fill="#87cbd0" opacity=".22"/><g fill="#f2d182"><rect x="62" y="218" width="4" height="11"/><rect x="104" y="218" width="4" height="11"/><rect x="146" y="218" width="4" height="11"/><rect x="500" y="218" width="4" height="11"/><rect x="541" y="218" width="4" height="11"/></g>
+  <g transform="translate(273 235)"><path d="m8 24 18-19h51l23 19 12 30H0z" fill="#a74943" stroke="#edca79" stroke-width="2"/><path d="m35 10 29 0 17 14H20z" fill="#7fc5ca"/><path d="M11 43h18v8H11zm74 0h18v8H85z" fill="#f7db87"/><rect x="6" y="31" width="13" height="8" fill="#f0d17d"/></g>
+  <g fill="#9edbd5" opacity=".7"><path d="m91 77 3 9 10 2-10 3-3 10-3-10-10-3 10-2z"/><path d="m560 155 2 6 7 2-7 2-2 7-2-7-7-2 7-2z"/></g>
+  <rect x="22" y="20" width="207" height="31" rx="4" fill="#071019c9" stroke="#dbba6f" stroke-opacity=".5"/><text x="36" y="41" fill="#e9d18a" font-family="monospace" font-size="12" letter-spacing="2">OPERATION NIGHTFALL</text>
+  <text x="25" y="331" fill="#82c9c5" font-family="monospace" font-size="11" letter-spacing="2">NIGHT RUN / CHECKPOINT 03</text><text x="531" y="331" fill="#e9d18a" font-family="monospace" font-size="11">◆ ◆ ◆</text>
+</svg>
