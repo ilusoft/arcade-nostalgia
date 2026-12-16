@@ -1,6 +1,6 @@
 # Arcade Nostalgia
 
-Arcade Nostalgia is a small browser arcade: a Vite-powered menu for six original, self-contained HTML canvas games. Browse the illustrated game previews, read a quick description, and select a cabinet to open that game.
+Arcade Nostalgia is a small browser arcade: a Vite-powered menu for seven original, self-contained HTML canvas games. Browse the illustrated game previews, read a quick description, and select a cabinet to open that game.
 
 ## Games
 
@@ -12,6 +12,7 @@ Arcade Nostalgia is a small browser arcade: a Vite-powered menu for six original
 | Spectre | Space shooter | `spectre/` |
 | SPY-RACE | Spy adventure | `spy-race/` |
 | Neon Rivals — Super Fighter | Fighting | `super-fighter/` |
+| Dragon Hunters | Creature RPG | `dragon-hunters/` |
 
 The menu's SVG scene previews are original illustrations created for this project. Each game itself remains a standalone `index.html` and does not require a framework or external game assets.
 
@@ -74,6 +75,7 @@ To publish a change, push or merge it to `main`; to redeploy manually, run the w
 ├── spectre/
 ├── spy-race/
 ├── super-fighter/
+├── dragon-hunters/         # Turn-based dragon RPG
 ├── vite.config.js         # Build config and game-folder copy step
 └── package.json
 ```

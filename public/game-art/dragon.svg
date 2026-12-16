@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Dragon Hunters</title>
+  <desc id="desc">A cheerful, brave young dragon spreads its wings above an ancient trail.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#162f36"/><stop offset=".58" stop-color="#345044"/><stop offset="1" stop-color="#111a20"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#f4ca77" stop-opacity=".48"/><stop offset="1" stop-color="#f4ca77" stop-opacity="0"/></radialGradient>
+    <linearGradient id="dragonBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c5e58a"/><stop offset=".48" stop-color="#78bd78"/><stop offset="1" stop-color="#347663"/></linearGradient>
+    <linearGradient id="wingMembrane" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2ad69"/><stop offset="1" stop-color="#c76e51"/></linearGradient>
+    <linearGradient id="belly" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#fff0b6"/><stop offset="1" stop-color="#d9b877"/></linearGradient>
+    <linearGradient id="horn" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1b4"/><stop offset="1" stop-color="#d9a95f"/></linearGradient>
+    <filter id="shadow" x="-.3" y="-.5" width="1.6" height="2"><feGaussianBlur stdDeviation="13"/></filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#sky)"/>
+  <circle cx="478" cy="244" r="245" fill="url(#glow)"/>
+  <circle cx="478" cy="244" r="195" fill="none" stroke="#f0cc7a" stroke-opacity=".2" stroke-width="2"/>
+  <circle cx="478" cy="244" r="214" fill="none" stroke="#f0cc7a" stroke-opacity=".2" stroke-dasharray="3 12"/>
+  <path d="m0 376 100-49 78 45 110-94 94 87 98-60 94 62 96-83 108 68 97-61 85 39v210H0Z" fill="#20352e"/>
+  <path d="m0 430 126-61 105 55 97-73 90 63 108-60 111 72 101-79 98 57 124-61v197H0Z" fill="#121e1d"/>
+  <ellipse cx="500" cy="476" rx="235" ry="25" fill="#050b0e" opacity=".68" filter="url(#shadow)"/>
+  <g transform="translate(490 315) scale(.83)" stroke="#263129" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Broad bat wing with individual finger bones; colors/IDs are anatomy swappable. -->
+    <g id="dragon-wing" stroke-width="15">
+      <path d="M-38-37C-63-116-159-221-310-230c40 29 59 64 53 103-43-29-94-35-146-20 52 15 83 43 92 84-46-3-83 13-110 50 65-22 118-14 158 25 5-47 36-81 87-100 10 56 49 92 111 111Z" fill="url(#wingMembrane)"/>
+      <path d="M-38-37-310-230m-39 103 204-16m-158 100 157-39m-47 109 81-91m-9 127 12-115" fill="none" stroke="#ffe0a0" stroke-opacity=".82" stroke-width="8"/>
+      <path d="M-290-216q37 20 50 53m-198 39q47-8 79 14m-84 62q42-21 83-5" fill="none" stroke="#a95145" stroke-opacity=".55" stroke-width="7"/>
+    </g>
+    <!-- Tapered tail and leafy barb cluster. -->
+    <path id="dragon-tail" d="M-150 62c-91 4-151 57-139 109 11 48 88 50 148 19 49-26 68-62 107-73" fill="none" stroke="url(#dragonBody)" stroke-width="36"/>
+    <path d="M-282 172q-23-36-13-75 29 25 34 53 18-42 53-56-8 41-38 72 45-16 78 0-41 22-84 21Z" fill="#d89b58" stroke-width="10"/>
+    <!-- Rear legs and rounded paws. -->
+    <path d="M-139 72q-30 40-44 92l-15 35q-4 16 17 17l48-2q19-2 15-21l-2-28 45-65" fill="url(#dragonBody)" stroke-width="15"/>
+    <path d="M-195 194q-31 11-32 34-1 16 19 18l54 1q20-1 17-19l-5-24" fill="url(#dragonBody)" stroke-width="13"/>
+    <path d="m-213 235 2 13m25-12 1 14m24-14 1 12" fill="none" stroke="#f7e8bf" stroke-width="6"/>
+    <!-- Main body: soft collectible proportions, a large head, compact torso. -->
+    <path d="M-175 23c-5-79 57-131 145-130 72 1 125 47 132 111 8 76-42 128-130 137-76 8-143-24-147-118Z" fill="url(#dragonBody)" stroke-width="17"/>
+    <!-- Four rows of belly plates. -->
+    <path d="M-30-61q67-31 113 8 37 31 30 88-5 49-43 85-52 6-86-22-39-33-34-86 3-44 20-73Z" fill="url(#belly)" stroke-width="10"/>
+    <path d="M-39-34q61 20 120-3m-127 37q66 21 137-2m-137 40q67 20 133-1m-119 40q57 16 107-1" fill="none" stroke="#aa8854" stroke-opacity=".62" stroke-width="6"/>
+    <!-- Neck, swept cheek frill and oversized expressive head. -->
+    <path d="M19-24c1-67 19-126 75-151 43-20 91-1 102 38 10 36-6 75-33 98l-14 63q-71 15-130-48Z" fill="url(#dragonBody)" stroke-width="16"/>
+    <path d="M55-132q-55-43-73-102 61 15 94 64m-58 2q-70-14-93-64 76 7 125 45" fill="#80b978" stroke-width="11"/>
+    <path d="M128-171q53-43 110-11 39 23 29 61-8 29-43 45l-80-8q-31-31-16-87Z" fill="url(#dragonBody)" stroke-width="15"/>
+    <path d="M192-107q55-14 88 8l-8 23q-34 22-78 2l-24-15Z" fill="#c5e58a" stroke-width="11"/>
+    <path d="M197-81q33 12 64-5" fill="none" stroke="#633d35" stroke-width="8"/>
+    <!-- Two swept horns, customizable independently from the frill. -->
+    <g id="dragon-horns" fill="url(#horn)" stroke-width="9">
+      <path d="M148-173q-27-33-18-73 31 19 48 54 7-34 36-52 1 45-22 77Z"/>
+      <path d="M203-167q18-33 55-38-4 31-28 53"/>
+    </g>
+    <!-- Big warm eye and friendly, confident expression. -->
+    <path d="M202-151q29-22 52 1" fill="none" stroke-width="10"/>
+    <ellipse cx="225" cy="-132" rx="17" ry="21" fill="#fff6d4" stroke-width="7"/>
+    <ellipse cx="230" cy="-131" rx="7" ry="13" fill="#26312d" stroke="none"/>
+    <circle cx="233" cy="-138" r="4" fill="#fff" stroke="none"/>
+    <ellipse cx="276" cy="-119" rx="6" ry="4" fill="#4e5840" stroke="none"/>
+    <path d="M262-101q-13 17-33 8" fill="none" stroke="#fff0bd" stroke-width="5"/>
+    <!-- Friendly little fangs and cheek scales. -->
+    <path d="m233-91 5 17 8-16m22-9 4 14 7-14" fill="#fff5da" stroke="#59624a" stroke-width="3"/>
+    <path d="m150-83 16 9-15 9m-24 1 17 10-17 8m-20 5 17 10-17 8" fill="#acd686" stroke-width="5"/>
+    <!-- Front legs and tiny curved claws. -->
+    <path d="M27 41q39 22 57 70l18 47q8 20 30 15l29-8q15-6 7-22l-20-33-9-82" fill="url(#dragonBody)" stroke-width="15"/>
+    <path d="M105 149q-20 18-10 39 6 14 27 8l49-13q18-7 7-23l-16-22" fill="url(#dragonBody)" stroke-width="12"/>
+    <path d="m115 188 7 12m19-18 8 12m17-18 8 10" fill="none" stroke="#fff0bf" stroke-width="5"/>
+    <!-- Back ridge and individually readable scale plates. -->
+    <g fill="#e5b75f" stroke="#725438" stroke-width="5">
+      <path d="m-124-75 2-38 29 27Zm-76 33-6-38 36 25Zm-1 35-15-31 39 17Zm34 2-6-39 35 29Zm40-20 7-36 27 32Z"/>
+    </g>
+    <g id="dragon-scales" fill="#a9d681" stroke="#386e5d" stroke-width="4">
+      <path d="m-152 13 18-20 18 22-18 20Z"/><path d="m-105 48 17-19 19 20-19 21Z"/>
+      <path d="m-156 67 17-18 18 20-18 20Z"/><path d="m-100 91 17-19 18 21-19 20Z"/>
+      <path d="m-65-65 14-15 14 16-14 16Z"/><path d="m-31-76 13-14 13 16-14 14Z"/>
+    </g>
+    <!-- Wing hinge and shoulder spot add a little character detail. -->
+    <circle cx="-45" cy="-44" r="14" fill="#f3cb79" stroke-width="7"/>
+    <path d="M-57-41q13-22 34-17" fill="none" stroke="#fff3c1" stroke-width="5"/>
+  </g>
+  <g fill="#f1c76e" font-family="serif" font-size="27" text-anchor="middle" opacity=".78">
+    <text x="479" y="64">✦</text><text x="700" y="248">◈</text><text x="483" y="452">≈</text><text x="265" y="248">⌁</text>
+  </g>
+  <g fill="#f7d78d" opacity=".8"><circle cx="133" cy="117" r="3"/><circle cx="203" cy="184" r="2"/><circle cx="795" cy="103" r="3"/><circle cx="851" cy="203" r="2"/><circle cx="166" cy="289" r="2"/><circle cx="812" cy="337" r="3"/></g>
+  <rect x="1" y="1" width="958" height="538" fill="none" stroke="#f4d38c" stroke-opacity=".2" stroke-width="2"/>
+</svg>

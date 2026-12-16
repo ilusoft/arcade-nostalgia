@@ -67,6 +67,17 @@ const games = [
       "Pick a contender, master their combos, and fight your way through a world-tour bracket.",
     detail: "11 fighters · 10 arenas · 1 champion",
   },
+  {
+    slug: "dragon-hunters",
+    title: "Dragon Hunters",
+    eyebrow: "TAME THE ELEMENTS",
+    genre: "Creature RPG",
+    palette: "dragon",
+    art: "dragon.svg",
+    description:
+      "Explore a dangerous 200-tile route, collect elemental dragons, and challenge the five-stage boss gauntlet.",
+    detail: "45 dragons · 5 stages · turn-based RPG",
+  },
 ];
 
 const app = document.querySelector("#app");
@@ -86,10 +97,10 @@ app.innerHTML = `
       <div class="intro-copy">
         <p class="kicker"><span class="kicker-line"></span> YOUR NEXT HIGH SCORE STARTS HERE</p>
         <h1 id="page-title">Pick your <span>Game.</span></h1>
-        <p class="intro-text">Six original arcade adventures. No tokens needed — just pick a cabinet and play.</p>
+        <p class="intro-text">Seven original arcade adventures. No tokens needed — just pick a cabinet and play.</p>
       </div>
-      <div class="arcade-count" aria-label="Six games available">
-        <span class="count-number">06</span>
+      <div class="arcade-count" aria-label="Seven games available">
+        <span class="count-number">07</span>
         <span class="count-caption">GAMES<br />ON THE FLOOR</span>
       </div>
     </section>

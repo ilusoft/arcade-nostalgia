@@ -10,6 +10,7 @@ const gameFolders = [
   'spectre',
   'spy-race',
   'super-fighter',
+  'dragon-hunters',
 ];
 
 function copyStandaloneGames() {
